@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1220" />
+    <title>Blackjack Strategy Helper</title>
+
+    <!-- Keep these three files in the same folder. -->
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">BASIC STRATEGY ASSISTANT</p>
+          <h1>Blackjack Helper</h1>
+          <p class="subtitle">
+            Choose the dealer upcard, then enter your hand.
+          </p>
+        </div>
+        <button
+          class="icon-button"
+          id="resetBtn"
+          type="button"
+          title="Reset hand (Space)"
+          aria-label="Reset hand"
+        >
+          <span aria-hidden="true">↻</span>
+        </button>
+      </header>
+
+      <section class="panel rules-panel" aria-labelledby="rulesHeading">
+        <div class="section-heading">
+          <div>
+            <p class="step-label">TABLE SETUP</p>
+            <h2 id="rulesHeading">Rules</h2>
+          </div>
+          <span class="rule-tag">6 decks</span>
+        </div>
+
+        <div class="settings-grid">
+          <label class="setting">
+            <span>Dealer on soft 17</span>
+            <select id="soft17Select">
+              <option value="S17" selected>Stand (S17)</option>
+              <option value="H17">Hit (H17)</option>
+            </select>
+          </label>
+
+          <label class="setting">
+            <span>Double after split</span>
+            <select id="dasSelect">
+              <option value="yes" selected>Allowed</option>
+              <option value="no">Not allowed</option>
+            </select>
+          </label>
+
+          <label class="setting">
+            <span>Late surrender</span>
+            <select id="surrenderSelect">
+              <option value="no" selected>Not offered</option>
+              <option value="yes">Offered</option>
+            </select>
+          </label>
+
+          <label class="setting">
+            <span>Blackjack payout</span>
+            <select id="payoutSelect">
+              <option value="3:2" selected>3:2</option>
+              <option value="6:5">6:5</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="check-setting">
+          <input id="splitHandCheck" type="checkbox" />
+          <span>
+            <strong>This hand came from a split</strong>
+            <small
+              >Used to check whether doubling or surrender is still
+              allowed.</small
+            >
+          </span>
+        </label>
+        <p class="rules-note" id="rulesNote">
+          Strategy profile: 6 decks · S17 · DAS · no surrender · blackjack pays
+          3:2.
+        </p>
+      </section>
+
+      <section class="panel" aria-labelledby="dealerHeading">
+        <div class="section-heading">
+          <div>
+            <p class="step-label">STEP 1</p>
+            <h2 id="dealerHeading">Dealer upcard</h2>
+          </div>
+          <span class="selected-value" id="dealerValue">Not selected</span>
+        </div>
+        <div
+          class="card-grid"
+          id="dealerGrid"
+          aria-label="Select dealer card"
+        ></div>
+      </section>
+
+      <section class="panel" aria-labelledby="playerHeading">
+        <div class="section-heading">
+          <div>
+            <p class="step-label">STEP 2</p>
+            <h2 id="playerHeading">Your hand</h2>
+          </div>
+          <span class="selected-value" id="playerCount">0 cards</span>
+        </div>
+        <div
+          class="card-grid"
+          id="playerGrid"
+          aria-label="Add your cards"
+        ></div>
+        <div class="hand-toolbar">
+          <div
+            class="hand-cards"
+            id="handCards"
+            aria-label="Current player hand"
+          >
+            <span class="empty-hand">No cards added yet</span>
+          </div>
+          <div class="hand-actions">
+            <button class="subtle-button" id="undoBtn" type="button">
+              Undo <kbd>Backspace</kbd>
+            </button>
+            <button class="subtle-button" id="clearPlayerBtn" type="button">
+              Clear hand
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="recommendation"
+        id="resultBox"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        <div class="recommendation-top">
+          <span class="step-label">RECOMMENDATION</span>
+          <span class="decision-status" id="decisionStatus"
+            >Waiting for cards</span
+          >
+        </div>
+        <p class="hand-summary" id="handSummary">Dealer — · Your hand —</p>
+        <div class="decision" id="decisionText">Select your cards</div>
+        <p class="decision-detail" id="decisionDetail">
+          The suggested move will appear here.
+        </p>
+        <div class="advice-strip" id="extraAdvice">
+          Insurance: decline under basic strategy.
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p>
+          <strong>Keyboard:</strong> 2–9, 0/J/Q/K = 10, A = Ace · Backspace =
+          undo · Space = reset
+        </p>
+        <p>
+          This is a six-deck, total-dependent basic-strategy guide. It reduces
+          decision errors but cannot remove the house edge or predict the next
+          card. Check the casino's rules and whether strategy aids are
+          permitted.
+        </p>
+        <p class="source-line">
+          Strategy reference:
+          <a
+            href="https://wizardofodds.com/games/blackjack/strategy/4-decks/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Wizard of Odds · 4–8 deck strategy</a
+          >.
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>
